@@ -14,6 +14,7 @@ A telecom customer-care chatbot built with **Retrieval-Augmented Generation (RAG
 - [Key Features](#key-features)
 - [How It Works](#how-it-works)
 - [The LLM Router](#the-llm-router)
+- [Router Evaluation](#router-evaluation)
 - [Knowledge Sources](#knowledge-sources)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
@@ -54,8 +55,9 @@ Questions outside telecom are politely refused, so the bot stays inside its job.
 - **Three knowledge sources:** FAQ entries (CSV), resolved support tickets (SQLite) and a telecom guide (PDF), each stored in its own ChromaDB collection.
 - **Grounded answers:** the LLM is told to answer **only** from the retrieved context. If the context is not enough, it says so and suggests calling 611 or using the MyTelecom app.
 - **Safe fallback:** if the router returns invalid JSON or an unknown source name, the app searches all three sources instead of crashing.
+- **Measured routing quality:** `eval_router.py` runs hand-labelled questions through the router and reports accuracy, fallbacks, documents retrieved and routing time.
 - **Two interfaces:** a Streamlit web app (`app.py`) and a command-line chatbot (`main.py`) that streams the answer.
-- **Local embeddings:** HuggingFace `all-MiniLM-L6-v2` runs on your machine, so only the final LLM call uses an API.
+- **Local embeddings:** HuggingFace `all-MiniLM-L6-v2` runs on your machine, so only the LLM calls use an API.
 
 ## How It Works
 
@@ -91,19 +93,44 @@ Step by step:
 The router is a small LangChain chain: `prompt | ChatGroq | JsonOutputParser`.
 
 ```python
-# router.py (simplified)
-{"sources": ["faq"]}                 # general policy, plans, charges, how-to
+{"sources": ["faq"]}                 # plans, charges, roaming, how to enable a feature
 {"sources": ["tickets"]}             # past problems with step-by-step fixes
-{"sources": ["telecom_pdf"]}         # detailed guide: SIM, devices, services
+{"sources": ["telecom_pdf"]}         # background explanations: SIM types, PIN/PUK, SIM swap fraud
 {"sources": ["tickets", "faq"]}      # a question can use more than one source
 ```
 
 How it behaves:
 
 - The LLM runs with `temperature=0`, so routing is as consistent as possible.
+- The prompt tells the model to output **only** a JSON object, with no explanation. Without that instruction the model sometimes answers in plain text and the JSON parser fails.
 - The output is parsed into a Python dictionary with `JsonOutputParser`.
 - Source names that are not in the known list are ignored.
-- If nothing valid is left (or the router call fails), **all three sources are searched**. The app may then be slower or less precise, but it still answers.
+- If nothing valid is left (or the router call fails), **all three sources are searched**. The app may then be less precise, but it still answers.
+
+## Router Evaluation
+
+`eval_router.py` runs hand-labelled questions through the router and reports routing quality. It uses the same fallback rule as `retriever.py`, and it counts how often the fallback was needed, so a broken router cannot hide behind a high score.
+
+| Metric | Result |
+|---|---|
+| Correct source (first prompt) | 12 / 13 |
+| Correct source (after prompt fix) | 13 / 13 |
+| Fallbacks used | 0 |
+| Avg documents retrieved per question | 3.2 (9 without the router) |
+| Avg router time per question | 0.16 s |
+
+What happened during testing:
+
+- With the first prompt, one question ("How do I enable VoLTE on my phone?") was routed to the PDF, but the answer lives in the FAQ. The prompt was refined so that "how do I enable or change a feature" questions include the FAQ.
+- While editing the prompt, the "return only JSON" instruction was accidentally removed. The evaluation showed **11 fallbacks out of 13**, and the debug output showed the model answering in plain text. Restoring the instruction brought fallbacks back to 0.
+
+Run it yourself:
+
+```
+uv run eval_router.py
+```
+
+**Note:** the prompt was refined after the first run, so these 13 questions are not a fully independent test. This is a small sanity check, not a benchmark.
 
 ## Knowledge Sources
 
@@ -142,6 +169,7 @@ Telecom-RAG-Assistant/
 ├── router.py             # LLM router: picks which source(s) to search
 ├── retriever.py          # Searches the chosen ChromaDB collection(s)
 ├── rag_pipeline.py       # Prompt + Groq LLM chain
+├── eval_router.py        # Evaluates routing quality on labelled questions
 ├── indexing_faq.py       # Builds the FAQ index from faq.csv
 ├── indexing_tickets.py   # Builds the tickets index from tickets.db
 ├── indexing_pdf.py       # Builds the guide index from telecom_guide.pdf
@@ -200,6 +228,11 @@ uv run router.py
 ```
 This prints the source chosen for three sample questions.
 
+**Evaluate the router**
+```
+uv run eval_router.py
+```
+
 ## Tested Examples
 
 | Question | Router picks | Result |
@@ -208,42 +241,8 @@ This prints the source chosen for three sample questions.
 | My mobile data is not working, what should I do? | `tickets` | Gives the Airplane mode and APN reset steps from resolved tickets |
 | How do I activate my new SIM card? | `telecom_pdf` | Routed correctly, but the guide has no activation steps, so the bot says it has no information |
 | My data stopped working after I changed my plan. | `tickets` + `faq` | Uses two sources and finds the rule that plan changes start at the next billing cycle |
-| What is the capital of France? | `faq` | Politely refused as out of scope |
+| What is the capital of France? | any | Politely refused as out of scope |
 
 ## Design Decisions
 
-- **Why a router instead of searching everything?** Searching all three sources for every question returns 9 documents, and many are irrelevant. Routing sends only the relevant source's documents to the LLM, which keeps the context smaller and cleaner.
-- **Why separate collections?** The FAQ, tickets and guide have different shapes (short Q&A, case records, long text). Keeping them apart lets the router choose between them.
-- **Why a fallback to all sources?** An LLM can return bad JSON or a wrong name. Falling back to all sources means a router mistake costs some precision, but never an error screen.
-- **Why "answer only from context"?** For customer care, a wrong confident answer is worse than saying "I don't know". The prompt tells the model to admit when the context is not enough.
-- **Why local embeddings?** They are free, fast for a small dataset and need no extra API key.
-
-## Limitations
-
-- The router only chooses the source. Inside each source, retrieval is a plain similarity search (top 3).
-- The web app answers each question on its own and does not use earlier messages as context.
-- The knowledge base is small and made for demonstration. The guide, for example, has no SIM activation steps, and the bot correctly says it has no information instead of inventing steps.
-- Routing quality has been checked on a handful of sample questions, not on a large labelled test set.
-
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `ModuleNotFoundError: No module named 'langchain_chroma'` | You are using the wrong Python. Run with `uv run ...`, or activate `.venv` first. |
-| Bot says "the provided context is empty" | The Chroma collections are empty. Run the three indexing scripts once. |
-| Answers repeat or retrieval looks odd after indexing | An indexing script was run twice. Delete the `chroma_store/` folder and run all three scripts once again. |
-| Groq authentication error | Check that `.env` exists and contains a valid `GROQ_API_KEY`. |
-
-## Future Improvements
-
-- Keep chat history so follow-up questions work ("and what about Europe?").
-- Build a labelled set of questions to measure router accuracy.
-- Show which sources an answer used, as small citations in the UI.
-- Add re-ranking or hybrid (keyword + vector) search inside each source.
-- Expand the guide, for example with a SIM activation section.
-- Deploy the app online.
-
-## Author
-
-**Shruti Singh Kushwah**
-GitHub: [shruti18sk](https://github.com/shruti18sk)
+- **Why a router instead of searching everything?** Searching all three sources for every question returns 9 documents, and many are irrelevant. Routing sends only the relevant source's documents to the LLM, which keeps the context smaller and cleaner. In the evaluation the average dropped from 9 to 3.2 documents per question. The router adds one extra LLM call (about 0.16 s

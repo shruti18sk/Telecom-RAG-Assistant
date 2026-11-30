@@ -245,4 +245,40 @@ uv run eval_router.py
 
 ## Design Decisions
 
-- **Why a router instead of searching everything?** Searching all three sources for every question returns 9 documents, and many are irrelevant. Routing sends only the relevant source's documents to the LLM, which keeps the context smaller and cleaner. In the evaluation the average dropped from 9 to 3.2 documents per question. The router adds one extra LLM call (about 0.16 s
+- **Why a router instead of searching everything?** Searching all three sources for every question returns 9 documents, and many are irrelevant. Routing sends only the relevant source's documents to the LLM, which keeps the context smaller and cleaner. In the evaluation the average dropped from 9 to 3.2 documents per question. The router adds one extra LLM call (about 0.16 s on average).
+- **Why separate collections?** The FAQ, tickets and guide have different shapes (short Q&A, case records, long text). Keeping them apart lets the router choose between them.
+- **Why a fallback to all sources?** An LLM can return bad JSON or a wrong name. Falling back to all sources means a router mistake costs some precision, but never an error screen.
+- **Why count fallbacks in the evaluation?** A fallback always includes the right source, so without counting them a broken router can still look accurate.
+- **Why "answer only from context"?** For customer care, a wrong confident answer is worse than saying "I don't know". The prompt tells the model to admit when the context is not enough.
+- **Why local embeddings?** They are free, fast for a small dataset and need no extra API key.
+
+## Limitations
+
+- The router only chooses the source. Inside each source, retrieval is a plain similarity search (top 3).
+- The router was evaluated on a small hand-labelled set of 13 questions, and the prompt was tuned after the first run, so the 13/13 score is optimistic.
+- The web app answers each question on its own and does not use earlier messages as context.
+- The knowledge base is small and made for demonstration. The guide, for example, has no SIM activation steps, and the bot correctly says it has no information instead of inventing steps.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `ModuleNotFoundError: No module named 'langchain_chroma'` | You are using the wrong Python. Run with `uv run ...`, or activate `.venv` first. |
+| Bot says "the provided context is empty" | The Chroma collections are empty. Run the three indexing scripts once. |
+| Answers repeat or retrieval looks odd after indexing | An indexing script was run twice. Delete the `chroma_store/` folder and run all three scripts once again. |
+| `Fallbacks used` is high in `eval_router.py` | The router is not returning valid JSON. Check that the prompt still says to output only a JSON object. |
+| Groq authentication error | Check that `.env` exists and contains a valid `GROQ_API_KEY`. |
+
+## Future Improvements
+
+- Add more unseen test questions to the router evaluation.
+- Keep chat history so follow-up questions work ("and what about Europe?").
+- Show which sources an answer used, as small citations in the UI.
+- Add re-ranking or hybrid (keyword + vector) search inside each source.
+- Expand the guide, for example with a SIM activation section.
+- Deploy the app online.
+
+## Author
+
+**Shruti Singh Kushwah**
+GitHub: [shruti18sk](https://github.com/shruti18sk)

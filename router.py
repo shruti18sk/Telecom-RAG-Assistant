@@ -6,12 +6,15 @@ ROUTER_PROMPT = """You are a router for a telecom support assistant.
 Pick which sources are needed to answer the customer's question.
 
 Sources:
-- faq: general policy, plans, charges, how-to questions
-- tickets: past resolved problems (network, data, calls not working) with step-by-step fixes
-- telecom_pdf: detailed guide (SIM activation, device setup, services explained)
+- faq: short official answers about plans, charges, roaming, data balance, billing, and how to enable or change a phone or network feature or setting
+- tickets: past customer problems (network, data, calls or SMS not working) with step-by-step fixes
+- telecom_pdf: longer background explanations, such as SIM types, PIN/PUK codes and SIM swap fraud
 
-Return ONLY JSON like: {{"sources": ["faq"]}}
-You may pick more than one source. Pick at least one.
+If the question asks "how do I enable/turn on/set up" something, include faq.
+If you are unsure, include more than one source.
+
+Return ONLY a JSON object like: {{"sources": ["faq"]}}
+Do not write any explanation, reasoning or extra text. Output the JSON object and nothing else.
 """
 
 def build_router():

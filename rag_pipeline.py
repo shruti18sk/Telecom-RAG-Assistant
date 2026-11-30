@@ -1,3 +1,5 @@
+from dotenv import load_dotenv
+load_dotenv()
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
@@ -16,9 +18,10 @@ SYSTEM_PROMPT= """You are a helpful and professional telecom customer care assis
 Your job is to help customers resolve technical issues with their mobile service.
 
 Use ONLY the context below to answer the customer's question.
-The context comes from two sources:
+The context comes from three sources:
 - FAQ entries (general policy and how-to information)
 - Past support tickets (real resolved cases with step-by-step resolutions)
+- Telecom guide (detailed explanations of services and setup)
 
 If the context does not contain enough information to answer confidently, say so clearly
 and suggest the customer call 611 or use the MyTelecom app.

@@ -1,28 +1,16 @@
-📡 Shruti Telecom — RAG Customer Care Assistant
+<div align="center"> <h1>📡 Shruti Telecom</h1> <h2>RAG Customer Care Assistant</h2> <h3><i>Your Queries. Our Network.</i></h3> <p> A Retrieval-Augmented Generation (RAG) chatbot that answers telecom customer-care questions<br> using three knowledge sources: an <b>FAQ</b>, past <b>support tickets</b>, and a <b>technical reference guide</b>. </p> <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit"> <img src="https://img.shields.io/badge/Vector%20DB-ChromaDB-orange" alt="ChromaDB"> <img src="https://img.shields.io/badge/Package%20Manager-uv-purple" alt="uv">
 
-Your Queries. Our Network.
+<br><br>
 
-A Retrieval-Augmented Generation (RAG) chatbot that answers telecom customer-care questions using three knowledge sources: an FAQ, past support tickets, and a technical reference guide.
+<img src="screenshots/app-home.png" alt="Shruti Telecom home screen" width="92%"> </div> <br>
 
-Show Image Show Image Show Image Show Image
+<a id="toc"></a>
 
-Home screen
+<h2 align="center">📑 Table of Contents</h2> <p align="center"> <a href="#overview">Overview</a> • <a href="#features">Features</a> • <a href="#screenshots">Screenshots</a> • <a href="#how-it-works">How It Works</a> • <a href="#knowledge-sources">Knowledge Sources</a> • <a href="#tech-stack">Tech Stack</a> • <a href="#project-structure">Project Structure</a> • <a href="#getting-started">Getting Started</a> • <a href="#evaluation">Evaluation</a> • <a href="#examples">Example Questions</a> • <a href="#future-work">Future Work</a> • <a href="#author">Author</a> </p>
 
-</div>
-📑 Table of Contents
-Overview
-Features
-Demo
-How It Works
-Knowledge Sources
-Tech Stack
-Project Structure
-Getting Started
-Evaluation
-Example Questions
-Limitations & Future Work
-Author
-🔎 Overview
+<a id="overview"></a>
+
+<h2 align="center">🔎 Overview</h2>
 
 Telecom customers ask very different kinds of questions: "How do I check my data balance?", "Why is my bill higher than usual?", "I have no signal after switching to 4G", or "How does VoLTE fallback work?". The answers live in different places, so a single vector search over everything gives mixed results.
 
@@ -34,7 +22,9 @@ The RAG pipeline gives the retrieved context to the LLM, which writes a grounded
 
 Greetings are answered directly, and questions that have nothing to do with telecom are politely declined.
 
-✨ Features
+<a id="features"></a>
+
+<h2 align="center">✨ Features</h2>
 Multi-source retrieval — FAQ, historical support tickets, and a technical reference guide, each indexed separately.
 LLM JSON router — picks the right source (faq, tickets, or pdf) for every query.
 Grounded answers — responses are built from retrieved documents, not from the model's memory.
@@ -43,32 +33,14 @@ Out-of-scope guardrail — general-knowledge questions (e.g. "What is the capita
 Streamlit chat UI — custom dark theme with branding, sidebar, and chat history.
 Evaluation suite — a 100-question golden dataset plus scripts to benchmark retrieval and answers.
 Reproducible setup — dependencies pinned with uv.lock, secrets kept in .env.
-🖼️ Demo
-Home screen
 
-Clean chat interface with the Shruti Telecom branding and an "Ask a Question" sidebar.
+<a id="screenshots"></a>
 
-Home screen
+<h2 align="center">🖼️ Screenshots</h2> <p align="center"><i>A walkthrough of the app, one screen at a time.</i></p> <br> <h3 align="center">1️⃣ Home Page</h3> <p align="center">Clean chat interface with the Shruti Telecom branding, an "Ask a Question" sidebar, and a <b>RAG Powered</b> badge.</p> <p align="center"> <img src="screenshots/app-home.png" alt="Home page" width="92%"> </p> <br> <h3 align="center">2️⃣ Greetings</h3> <p align="center">Small talk like <b>"Hi"</b> is answered directly by the assistant, without searching the knowledge base.</p> <p align="center"> <img src="screenshots/greetings.png" alt="Greetings" width="92%"> </p> <br> <h3 align="center">3️⃣ Normal Telecom Queries (Data &amp; Roaming)</h3> <p align="center"> The router picks the right source for each question: the <b>support tickets</b> for the mobile-data problem (the default APN fix) and the <b>FAQ</b> for the EU roaming charges. </p> <p align="center"> <img src="screenshots/data-and-roaming.png" alt="Data and roaming answers" width="92%"> </p> <br> <h3 align="center">4️⃣ Out-of-Scope Questions</h3> <p align="center">Questions unrelated to telecom, like <b>"What is the capital of France?"</b>, are politely declined and the user is guided back to supported topics.</p> <p align="center"> <img src="screenshots/out-of-scope.png" alt="Out of scope" width="92%"> </p> <br>
 
-Multi-source answers
+<a id="how-it-works"></a>
 
-The router sends the troubleshooting question to the support tickets (note the "Based on our support records" wording and the default APN fix) and the roaming-charges question to the FAQ.
-
-Data and roaming
-
-Greetings
-
-Small talk is handled by the assistant directly.
-
-Greetings
-
-Out-of-scope questions
-
-Anything unrelated to telecom is declined politely, and the user is guided back to supported topics.
-
-Out of scope
-
-⚙️ How It Works
+<h2 align="center">⚙️ How It Works</h2>
 greeting
 out of scope
 faq
@@ -90,7 +62,10 @@ Step	File	What it does
 2. Retrieve	retriever.py	Queries the matching ChromaDB collection and returns the top relevant chunks.
 3. Generate	rag_pipeline.py	Combines router, retriever, and LLM prompt to produce the final answer.
 4. Serve	app.py	Streamlit chat interface that calls the pipeline.
-📚 Knowledge Sources
+
+<a id="knowledge-sources"></a>
+
+<h2 align="center">📚 Knowledge Sources</h2>
 Source	Collection	Content	Used for
 FAQ	faq	25 customer-care Q&As (data, roaming, SIM, billing, voice, device, account)	Quick how-to answers, pricing, and policy questions
 Support tickets	tickets	20 resolved/escalated tickets with description and resolution	Troubleshooting and real-world case-based answers
@@ -98,13 +73,18 @@ Technical guide (PDF)	telecom_pdf	9-page internal reference covering 2G–5G, tr
 
 Each source has its own indexing script, so it can be rebuilt independently.
 
-🧰 Tech Stack
+<a id="tech-stack"></a>
+
+<h2 align="center">🧰 Tech Stack</h2>
 Language: Python
 UI: Streamlit
 Vector database: ChromaDB (persisted locally in chroma_store/)
 LLM: configured through environment variables (see .env.example)
 Package management: uv (pyproject.toml + uv.lock)
-🗂️ Project Structure
+
+<a id="project-structure"></a>
+
+<h2 align="center">🗂️ Project Structure</h2>
 Telecom-RAG-Assistant/
 ├── app.py                  # Streamlit chat UI
 ├── main.py                 # Project entry point
@@ -125,7 +105,9 @@ Telecom-RAG-Assistant/
 
 chroma_store/, .venv/, .env, and evaluation/pipeline_cache.json are git-ignored and are created locally.
 
-🚀 Getting Started
+<a id="getting-started"></a>
+
+<h2 align="center">🚀 Getting Started</h2>
 1. Clone the repository
 bash
 git clone https://github.com/shruti18sk/Telecom-RAG-Assistant.git
@@ -156,7 +138,9 @@ streamlit run app.py
 
 Then open the URL shown in the terminal (usually http://localhost:8501).
 
-📊 Evaluation
+<a id="evaluation"></a>
+
+<h2 align="center">📊 Evaluation</h2>
 
 Instead of judging the assistant by "it looks right in the demo", the project ships with a repeatable evaluation suite. Every change to the router, retriever, chunking, or prompts can be re-measured against the same golden dataset of 100 question-answer pairs.
 
@@ -248,7 +232,10 @@ Add an object in the same format to the dataset file in evaluation/.
 Use a new unique id, the correct gold_collection, and the exact gold_doc_id.
 Write reference using only text from the source document.
 Re-run python evaluate.py and compare against the previous results.
-💬 Example Questions
+
+<a id="examples"></a>
+
+<h2 align="center">💬 Example Questions</h2>
 Try asking	Expected source
 How do I check my data balance?	FAQ
 What are the roaming charges in the EU?	FAQ
@@ -258,7 +245,10 @@ What is the difference between eSIM and iSIM?	Technical PDF
 What speeds does 4G LTE offer?	Technical PDF
 Hi	Greeting
 What is the capital of France?	Out of scope (declined)
-🚧 Limitations & Future Work
+
+<a id="future-work"></a>
+
+<h2 align="center">🚧 Limitations &amp; Future Work</h2>
 Answer formatting (bullets and numbered lists) can occasionally collapse into a single paragraph; the prompt can be tightened.
 The assistant answers one question at a time with limited conversation memory.
 Possible next steps:
@@ -267,6 +257,11 @@ Conversation memory for follow-up questions
 Source citations shown under each answer
 Automated evaluation in CI
 Deployment (Streamlit Community Cloud / Docker)
-👩‍💻 Author
+
+<a id="author"></a>
+
+<h2 align="center">👩‍💻 Author</h2>
 
 Shruti — @shruti18sk
+
+

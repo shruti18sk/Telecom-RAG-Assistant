@@ -1,11 +1,12 @@
-from dotenv import load_dotenv
-load_dotenv()
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.documents import Document
-from retriever import build_retriever
 from langchain_groq import ChatGroq
+
+from retriever import build_retriever
+from router import MODEL
+
 
 def format_docs(docs: list[Document]) -> str:
     sections = []
@@ -14,7 +15,8 @@ def format_docs(docs: list[Document]) -> str:
         sections.append(f"[{source}]\n{doc.page_content}")
     return "\n\n---\n\n".join(sections)
 
-SYSTEM_PROMPT= """You are a helpful and professional telecom customer care assistant.
+
+SYSTEM_PROMPT = """You are a helpful and professional telecom customer care assistant.
 Your job is to help customers resolve technical issues with their mobile service.
 
 Use ONLY the context below to answer the customer's question.
@@ -30,18 +32,21 @@ Context:
 {context}
 """
 
+
 def build_chain():
-  retriever=build_retriever()
-  
-  prompt=ChatPromptTemplate.from_messages([("system", SYSTEM_PROMPT), ("human", "{question}")])
+    retriever = build_retriever()
 
-  llm=ChatGroq(model='qwen/qwen3.8-27b', temperature=0, reasoning_format='parsed')
+    prompt = ChatPromptTemplate.from_messages(
+        [("system", SYSTEM_PROMPT), ("human", "{question}")]
+    )
 
-  chain= ({"context": retriever | format_docs, "question": RunnablePassthrough()}
-        |prompt
-        |llm
-        |StrOutputParser())
-  
-  return chain
+    llm = ChatGroq(model=MODEL, temperature=0)
 
+    chain = (
+        {"context": retriever | format_docs, "question": RunnablePassthrough()}
+        | prompt
+        | llm
+        | StrOutputParser()
+    )
 
+    return chain

@@ -1,0 +1,702 @@
+[
+  {
+    "id": "GEN-001",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-6",
+    "user_input": "My calls keep dropping. What troubleshooting steps should I try?",
+    "reference": "Call drops are often caused by weak signal, SIM card faults, or a faulty device antenna. Try restarting the phone, reseating the SIM, testing with another SIM if possible, and checking for network outages via the app."
+  },
+  {
+    "id": "GEN-002",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-7",
+    "user_input": "How do I turn on Wi-Fi calling on my phone?",
+    "reference": "Go to Settings > Phone > Wi-Fi Calling and toggle it on. It lets you make and receive calls over a Wi-Fi network when cellular signal is weak, and your plan must include the feature."
+  },
+  {
+    "id": "GEN-003",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-7",
+    "user_input": "My plan doesn't seem to include Wi-Fi calling. What can I do?",
+    "reference": "Wi-Fi calling requires a plan that includes the feature. If yours does not, call 611 to have it added."
+  },
+  {
+    "id": "GEN-004",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-10",
+    "user_input": "How much does the EU Roaming Bundle cost and what does it include?",
+    "reference": "The EU Roaming Bundle costs $15/day and includes unlimited calls and texts within the EU plus 2 GB of data at local speeds."
+  },
+  {
+    "id": "GEN-005",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-10",
+    "user_input": "What will I be charged in the EU if I travel without a roaming bundle?",
+    "reference": "Without a bundle, data is charged at $10/MB and calls at $1.50/minute."
+  },
+  {
+    "id": "GEN-006",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-11",
+    "user_input": "My phone was stolen. What should I do about my SIM card?",
+    "reference": "Report the loss by calling 611 immediately so the SIM can be blocked. Then visit any store with a valid photo ID to get a replacement SIM; a $5 fee applies."
+  },
+  {
+    "id": "GEN-007",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-11",
+    "user_input": "Will I keep my number and plan if I get a replacement SIM, and what does it cost?",
+    "reference": "Yes, your number and plan transfer to the new SIM automatically. A fee of $5 applies."
+  },
+  {
+    "id": "GEN-008",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-13",
+    "user_input": "Can I keep my number when switching to your network, and how long does it take?",
+    "reference": "Yes. Number porting is free and usually completes within 2 hours on working days. You can start the port by calling 611 or visiting a store."
+  },
+  {
+    "id": "GEN-009",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-13",
+    "user_input": "Should I deactivate my old SIM while my number is being ported?",
+    "reference": "No. Keep your old SIM active until you receive an SMS confirming the port is complete."
+  },
+  {
+    "id": "GEN-010",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-17",
+    "user_input": "How do I set up autopay for my monthly bill?",
+    "reference": "Go to MyTelecom > Billing > Payment Methods, add a credit or debit card, and then enable AutoPay."
+  },
+  {
+    "id": "GEN-011",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-17",
+    "user_input": "Will I get a reminder before autopay takes a payment?",
+    "reference": "Yes, you will receive an SMS reminder 3 days before each payment is taken."
+  },
+  {
+    "id": "GEN-012",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-19",
+    "user_input": "How do I unlock my phone so I can use it on another network?",
+    "reference": "Phones purchased from us are unlocked after 60 days or when the device is paid off. Submit an unlock request via MyTelecom > Device > Request Unlock or call 611."
+  },
+  {
+    "id": "GEN-013",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-19",
+    "user_input": "Is there a fee to unlock my handset?",
+    "reference": "No, unlocking is free of charge."
+  },
+  {
+    "id": "GEN-014",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-20",
+    "user_input": "My phone shows SIM not detected after a restart. What should I do?",
+    "reference": "Power off the phone, remove and reseat the SIM card firmly, then power on again. If the error persists, try the SIM in another phone to rule out SIM damage. If the SIM is fine, the phone's SIM tray or slot may be faulty."
+  },
+  {
+    "id": "GEN-015",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-2",
+    "user_input": "What are the common causes of slow mobile internet and what quick fix can I try?",
+    "reference": "Slow speeds are usually caused by network congestion in your area, being in a low-signal zone, or reaching your high-speed data cap. Try toggling airplane mode off and on to force a network reconnect."
+  },
+  {
+    "id": "GEN-016",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-9",
+    "user_input": "What happens to my roaming setting when I get back home?",
+    "reference": "Roaming is automatically disabled when you return home."
+  },
+  {
+    "id": "GEN-017",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-9",
+    "user_input": "How early before a trip should I switch on international roaming?",
+    "reference": "Toggle it on at least 24 hours before travel via MyTelecom > Plan & Services > International Roaming."
+  },
+  {
+    "id": "GEN-018",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-14",
+    "user_input": "If I downgrade my plan, when does the change take effect?",
+    "reference": "Downgrading follows the same process as upgrading (MyTelecom > My Plan) but takes effect at the start of the next billing cycle."
+  },
+  {
+    "id": "GEN-019",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-15",
+    "user_input": "Where in the app can I see my exact bill due date?",
+    "reference": "In the MyTelecom app under Billing > Current Bill. Your bill is generated on your monthly anniversary date and payment is due 14 days later."
+  },
+  {
+    "id": "GEN-020",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-16",
+    "user_input": "What are the common reasons my bill might be higher than usual?",
+    "reference": "Common reasons include international roaming charges, premium SMS subscriptions, additional data packs purchased mid-cycle, or a plan change."
+  },
+  {
+    "id": "GEN-021",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-18",
+    "user_input": "How many months of past bills can I download?",
+    "reference": "Bills are available for the last 12 months."
+  },
+  {
+    "id": "GEN-022",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-21",
+    "user_input": "Does using my phone as a hotspot affect my data allowance?",
+    "reference": "Yes, hotspot usage counts against your monthly data allowance. Some plans also restrict hotspot use, so check your plan details in the app."
+  },
+  {
+    "id": "GEN-023",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-22",
+    "user_input": "What is VoLTE and why might the option be greyed out on my phone?",
+    "reference": "VoLTE (Voice over LTE) provides HD voice calls over the 4G network. Your device and SIM must both support it. If the option is greyed out, call 611 to check compatibility."
+  },
+  {
+    "id": "GEN-024",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-23",
+    "user_input": "How can I report a persistent spam sender, and is there a free service that helps block unwanted calls?",
+    "reference": "Report the number by texting STOP to 7726. We also offer a free Call Shield service that you can enable in MyTelecom > Security."
+  },
+  {
+    "id": "GEN-025",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-24",
+    "user_input": "How do I check for a network outage in my specific area using the app?",
+    "reference": "Open the MyTelecom app > Help > Network Status and enter your postcode. You can also check the live status page at telecom.example.com/status."
+  },
+  {
+    "id": "GEN-026",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-25",
+    "user_input": "What hours is live chat support available?",
+    "reference": "Live chat in the MyTelecom app is available from 8am to 10pm."
+  },
+  {
+    "id": "GEN-027",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-5",
+    "user_input": "Which social media handle can I use to report a network outage?",
+    "reference": "You can tweet @TelecomSupport. You can also call 611 or use the MyTelecom app under Help > Report an Issue."
+  },
+  {
+    "id": "GEN-028",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-12",
+    "user_input": "How long does a new SIM card normally take to activate?",
+    "reference": "A new SIM typically activates within 15 minutes of inserting it."
+  },
+  {
+    "id": "GEN-029",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-1",
+    "user_input": "Which code can I dial to check my remaining data balance?",
+    "reference": "Dial *123# from your mobile. You can also use My Usage in the MyTelecom app."
+  },
+  {
+    "id": "GEN-030",
+    "gold_collection": "faq",
+    "gold_doc_id": "faq-4",
+    "user_input": "Where can I check the coverage in my area before contacting support about no signal?",
+    "reference": "Check the coverage map at telecom.example.com/coverage. If coverage shows as good, restart your phone and reseat the SIM, and call 611 if the problem persists."
+  },
+  {
+    "id": "GEN-031",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-009",
+    "user_input": "Why does the QR code for my new iPhone's eSIM keep failing during activation?",
+    "reference": "The QR code had a single-use expiry that was triggered during a failed attempt, so it stopped working for later scans."
+  },
+  {
+    "id": "GEN-032",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-009",
+    "user_input": "How was the eSIM activation failure fixed for the customer?",
+    "reference": "A fresh eSIM provisioning code was generated via the eSIM portal and emailed to the customer, and activation succeeded on the second attempt."
+  },
+  {
+    "id": "GEN-033",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-015",
+    "user_input": "What caused the total loss of service on the whole street since 6 am?",
+    "reference": "A major fibre backhaul cut, reported by the field team at a junction box 2 km from the affected area."
+  },
+  {
+    "id": "GEN-034",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-015",
+    "user_input": "How long did it take to restore service after the street-wide outage and how were customers kept informed?",
+    "reference": "Service was restored after 3 hours 20 minutes. A repair crew was dispatched with a 4-hour ETA and affected customers were sent a proactive SMS update."
+  },
+  {
+    "id": "GEN-035",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-020",
+    "user_input": "Why was the customer's plan downgraded from $60 to $30 without their authorisation?",
+    "reference": "The audit log showed the change was made via the self-service portal from an unrecognised IP address, so account compromise was suspected."
+  },
+  {
+    "id": "GEN-036",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-020",
+    "user_input": "What actions were taken after the unauthorised plan downgrade was discovered?",
+    "reference": "Credentials were reset, 2-factor authentication was enabled, the plan change was reversed, and a security incident report was filed."
+  },
+  {
+    "id": "GEN-037",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-020",
+    "user_input": "What is the status of the ticket about the unauthorised plan change?",
+    "reference": "The ticket status is escalated, and a security incident report was filed."
+  },
+  {
+    "id": "GEN-038",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-002",
+    "user_input": "How much data compensation was offered to the customer with the repeated signal drops?",
+    "reference": "The customer was offered 500 MB of data compensation."
+  },
+  {
+    "id": "GEN-039",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-004",
+    "user_input": "What goodwill gesture was offered for the pre-bundle roaming charges in Spain?",
+    "reference": "A 50% goodwill credit ($30) was offered on the charges made before the bundle was activated."
+  },
+  {
+    "id": "GEN-040",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-004",
+    "user_input": "How long after the customer's first data session abroad was the roaming bundle activated?",
+    "reference": "The bundle was activated 3 hours after the first data session abroad."
+  },
+  {
+    "id": "GEN-041",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-005",
+    "user_input": "Did the customer need to visit a store to fix the SIM not provisioned error?",
+    "reference": "No. The SIM was soft-provisioned remotely via the BSS, so no store visit was needed."
+  },
+  {
+    "id": "GEN-042",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-006",
+    "user_input": "How long will it take to get the refund for the duplicate $45 charge?",
+    "reference": "The refund of $45 is issued within 3-5 business days, and a confirmation email was sent."
+  },
+  {
+    "id": "GEN-043",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-008",
+    "user_input": "Why was the customer getting below 1 Mbps on 4G in the city centre?",
+    "reference": "The local cell was congested during peak hours (5-8 pm)."
+  },
+  {
+    "id": "GEN-044",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-008",
+    "user_input": "What download speeds did the customer see after carrier aggregation was enabled?",
+    "reference": "Speeds improved to 12-18 Mbps in the follow-up test."
+  },
+  {
+    "id": "GEN-045",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-010",
+    "user_input": "Which accounts are affected by the portal bug that stops the itemised bill from downloading?",
+    "reference": "The bug affects accounts with more than 500 itemised events per cycle."
+  },
+  {
+    "id": "GEN-046",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-011",
+    "user_input": "What was the outcome when the customer with a non-VoLTE handset was offered an upgrade deal?",
+    "reference": "The customer declined the upgrade deal and accepted the 3G voice fallback."
+  },
+  {
+    "id": "GEN-047",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-012",
+    "user_input": "How quickly was service restored in Tokyo after the roaming permissions were extended?",
+    "reference": "Service was restored within 15 minutes after roaming permissions were extended to include the Asia-Pacific region."
+  },
+  {
+    "id": "GEN-048",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-012",
+    "user_input": "Which region was the customer's original roaming permission limited to?",
+    "reference": "The customer's plan had roaming enabled for Europe only."
+  },
+  {
+    "id": "GEN-049",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-013",
+    "user_input": "How was the customer's identity verified before their email address was updated?",
+    "reference": "Identity was verified via security questions."
+  },
+  {
+    "id": "GEN-050",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-013",
+    "user_input": "What did the agent do after updating the customer's email address so they could log in?",
+    "reference": "The agent manually triggered the password reset, after which the customer logged in successfully."
+  },
+  {
+    "id": "GEN-051",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-016",
+    "user_input": "What goodwill gesture was given when the plan renewed at $55 instead of the promotional $40?",
+    "reference": "The $40 rate was applied for one additional month, and the customer was advised to check promotional expiry dates in the app."
+  },
+  {
+    "id": "GEN-052",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-017",
+    "user_input": "How was it confirmed that the echo on outgoing calls was fixed?",
+    "reference": "The customer confirmed on a test call that the echo was resolved after the remote reconfiguration."
+  },
+  {
+    "id": "GEN-053",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-018",
+    "user_input": "How long did the number port take to complete once the old provider's balance was cleared?",
+    "reference": "The port completed within 1 hour of the balance being cleared."
+  },
+  {
+    "id": "GEN-054",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-001",
+    "user_input": "What default APN value was the customer's setting reset to after losing internet on 4G?",
+    "reference": "The APN was reset to the default value internet.telecom.example."
+  },
+  {
+    "id": "GEN-055",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-007",
+    "user_input": "What advice was given to the customer to avoid call barring being activated again?",
+    "reference": "The customer was advised to set a new call barring PIN."
+  },
+  {
+    "id": "GEN-056",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-014",
+    "user_input": "Why was the hotspot not working for the customer on an unlimited plan?",
+    "reference": "The plan's hotspot feature requires a specific APN configuration for tethering, which was not set up on the customer's Android device."
+  },
+  {
+    "id": "GEN-057",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-019",
+    "user_input": "What safeguard was enabled on the account after the customer's unexpected data usage?",
+    "reference": "Data Saver mode was enabled on the account as a safeguard, and the customer was educated on restricting background data per app in Android settings."
+  },
+  {
+    "id": "GEN-058",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-019",
+    "user_input": "How much data had the customer used in 3 days when they reported background app consumption?",
+    "reference": "The customer had used 8 GB of data in 3 days."
+  },
+  {
+    "id": "GEN-059",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-003",
+    "user_input": "How long was the billing system sync delay that kept the add-on pack from showing in the app?",
+    "reference": "The billing system had a 30-minute sync delay."
+  },
+  {
+    "id": "GEN-060",
+    "gold_collection": "tickets",
+    "gold_doc_id": "ticket-TK-002",
+    "user_input": "How soon was the full hardware replacement scheduled for the faulty tower antenna?",
+    "reference": "Full hardware replacement was scheduled within 48 hours, with a temporary fix applied remotely in the meantime."
+  },
+  {
+    "id": "GEN-061",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-1",
+    "user_input": "How fast were data speeds on 2G GSM networks?",
+    "reference": "Data speeds on 2G were limited to around 50 kbps, sufficient only for text messaging and simple email."
+  },
+  {
+    "id": "GEN-062",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-1",
+    "user_input": "What speed range does 3G (UMTS/HSPA) offer?",
+    "reference": "3G networks offer speeds of 1-14 Mbps, enabling video calls, mobile browsing, and app downloads."
+  },
+  {
+    "id": "GEN-063",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-1",
+    "user_input": "How does LTE-Advanced push speeds beyond standard LTE?",
+    "reference": "LTE-Advanced uses carrier aggregation to combine multiple frequency bands, pushing speeds beyond 300 Mbps."
+  },
+  {
+    "id": "GEN-064",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-1",
+    "user_input": "What are the targets for 5G in terms of peak speed, latency and device density?",
+    "reference": "5G targets peak speeds of 10 Gbps, latency under 1 ms, and the ability to connect up to one million devices per square kilometre."
+  },
+  {
+    "id": "GEN-065",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-1",
+    "user_input": "Why do lower frequency bands like 700 MHz give better coverage than higher bands?",
+    "reference": "Lower frequencies travel farther and penetrate buildings better but carry less data. Higher frequencies (2.6 GHz, mmWave) carry more data but have shorter range and are blocked more easily by walls and obstacles."
+  },
+  {
+    "id": "GEN-066",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-2",
+    "user_input": "What signal strength levels are considered marginal and poor?",
+    "reference": "A signal between -85 and -100 dBm is marginal, and below -100 dBm is poor."
+  },
+  {
+    "id": "GEN-067",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-2",
+    "user_input": "How long should airplane mode stay on when trying to clear a temporary network glitch?",
+    "reference": "Toggle airplane mode on for 10 seconds and then off, which forces the device to re-register on the network."
+  },
+  {
+    "id": "GEN-068",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-2",
+    "user_input": "Where do I check APN settings and why do they matter after a SIM swap?",
+    "reference": "Go to Settings > Mobile Network > APN and verify the APN name, username, and password match the carrier's published settings. Incorrect APN settings are a common cause of data connectivity failure after a phone reset or SIM swap."
+  },
+  {
+    "id": "GEN-069",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-2",
+    "user_input": "How should a SIM be cleaned and reseated when troubleshooting?",
+    "reference": "Power off the device, remove the SIM, clean the gold contacts with a dry cloth, and reseat it firmly, since a partially seated SIM can cause intermittent connectivity."
+  },
+  {
+    "id": "GEN-070",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-2",
+    "user_input": "What information should be included when raising a network investigation ticket?",
+    "reference": "The ticket should include the customer's location coordinates, affected time windows, and device model, so the network operations team can perform a remote cell analysis."
+  },
+  {
+    "id": "GEN-071",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-3",
+    "user_input": "What speed is a customer throttled to after using up their high-speed data allowance?",
+    "reference": "Throttling is typically to 512 kbps on standard plans and 1 Mbps on premium plans for the rest of the billing cycle."
+  },
+  {
+    "id": "GEN-072",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-3",
+    "user_input": "What is the Fair Use Policy threshold on unlimited plans and what happens when it is exceeded?",
+    "reference": "Customers using unusually large volumes, typically above 100 GB per cycle, may be deprioritised during periods of network congestion. This is temporary and applies only when the customer is on a congested cell."
+  },
+  {
+    "id": "GEN-073",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-3",
+    "user_input": "How does data rollover work and is there a limit?",
+    "reference": "Unused high-speed data at the end of the cycle is carried forward to the next cycle, up to a maximum of one month's allowance, and rolled-over data is consumed before the current cycle's allowance."
+  },
+  {
+    "id": "GEN-074",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-3",
+    "user_input": "How long are add-on data packs valid and does unused add-on data roll over?",
+    "reference": "Add-on packs activate immediately and are valid until the end of the current billing cycle. Unused add-on data does not roll over."
+  },
+  {
+    "id": "GEN-075",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-3",
+    "user_input": "Why might hotspot speeds be throttled even when the device still has data left?",
+    "reference": "Some plans include a separate hotspot sub-allowance, and once it is exhausted hotspot speeds are throttled even if device data remains available."
+  },
+  {
+    "id": "GEN-076",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-3",
+    "user_input": "At what usage levels does the MyTelecom app send data usage push notifications?",
+    "reference": "Push notifications are sent at 80% and 100% of usage."
+  },
+  {
+    "id": "GEN-077",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-4",
+    "user_input": "Which countries are in roaming Zone A and which zone has the highest charges?",
+    "reference": "Zone A (EU, UK, Australia, New Zealand) has the lowest rates, Zone B (USA, Canada, Japan, Singapore) has moderate rates, and Zone C (Rest of World) has the highest per-MB and per-minute charges."
+  },
+  {
+    "id": "GEN-078",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-4",
+    "user_input": "How long does network-level roaming activation take and what happens if it is enabled after landing abroad?",
+    "reference": "Network-level activation takes up to 15 minutes. If roaming is enabled after landing, the customer may have a brief period of no service while the HLR record is updated."
+  },
+  {
+    "id": "GEN-079",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-4",
+    "user_input": "What period does a daily roaming bundle cover?",
+    "reference": "A daily bundle covers midnight to midnight in the home timezone, and any pre-bundle usage at standard rates is not reversed."
+  },
+  {
+    "id": "GEN-080",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-4",
+    "user_input": "What are the three most common reasons a customer has no service abroad?",
+    "reference": "Roaming is not enabled on the account, the device is not set to automatic network selection, or the visited country is not covered by the roaming agreements."
+  },
+  {
+    "id": "GEN-081",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-4",
+    "user_input": "What is steering of roaming and how can a customer override it?",
+    "reference": "The network steers customers to a preferred partner using priority lists in the SIM, and the SIM tries the next network on the list if the preferred one is congested or unavailable. Manual network selection in the device settings overrides steering."
+  },
+  {
+    "id": "GEN-082",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-5",
+    "user_input": "Which SIM form factor do most smartphones use today?",
+    "reference": "The vast majority of smartphones use nano-SIM (4FF), while some industrial IoT devices still use the larger 2FF format for robustness."
+  },
+  {
+    "id": "GEN-083",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-5",
+    "user_input": "What is an iSIM and how does it differ from an eSIM?",
+    "reference": "An iSIM integrates the SIM functionality directly into the device's main SoC, reducing size and power consumption further than eSIM, and is common in smartwatches and IoT devices."
+  },
+  {
+    "id": "GEN-084",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-5",
+    "user_input": "What happens after three incorrect SIM PIN attempts?",
+    "reference": "The SIM is locked and requires a PUK code to unlock."
+  },
+  {
+    "id": "GEN-085",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-5",
+    "user_input": "What identity verification is required before processing a SIM replacement request?",
+    "reference": "In-store requests require government-issued photo ID, and remote requests require multi-factor identity confirmation."
+  },
+  {
+    "id": "GEN-086",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-6",
+    "user_input": "What are the benefits of VoLTE compared with legacy voice calls?",
+    "reference": "VoLTE offers HD voice (wideband audio at 16 kHz versus 3.4 kHz), faster call setup (under 2 seconds versus 6-8 seconds on 3G), and the ability to use data and voice simultaneously without degradation."
+  },
+  {
+    "id": "GEN-087",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-6",
+    "user_input": "How do I enable VoLTE on an iPhone?",
+    "reference": "On iPhone go to Settings > Mobile Data > Mobile Data Options > Voice & Data and select LTE."
+  },
+  {
+    "id": "GEN-088",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-6",
+    "user_input": "What is required for emergency calls over VoWiFi?",
+    "reference": "The customer must register a fixed address for location purposes."
+  },
+  {
+    "id": "GEN-089",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-6",
+    "user_input": "How does Quality of Service help voice quality on IMS networks?",
+    "reference": "QoS markings prioritise voice packets over general data traffic, preventing quality degradation during congestion. Without QoS, voice packets would compete with video streaming and downloads, causing jitter and packet loss."
+  },
+  {
+    "id": "GEN-090",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-7",
+    "user_input": "How is a Call Detail Record generated and processed in the billing system?",
+    "reference": "Every billable event generates a CDR at the network element (e.g. GGSN for data, MSC for voice). CDRs are streamed to the mediation layer, which normalises and enriches them, then to the billing engine, which applies the rate plan and posts the charge to the account ledger."
+  },
+  {
+    "id": "GEN-091",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-7",
+    "user_input": "When are autopay customers charged after an invoice is generated?",
+    "reference": "Autopay customers are charged automatically 14 days after invoice generation."
+  },
+  {
+    "id": "GEN-092",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-7",
+    "user_input": "How should duplicate charges be handled?",
+    "reference": "Duplicate charges are caused by payment gateway retries during network timeouts. The billing engine should detect them via idempotency keys; if it does not, the agent must manually reverse the extra charge."
+  },
+  {
+    "id": "GEN-093",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-7",
+    "user_input": "What are premium SMS subscriptions charged via Direct Carrier Billing and how can agents deal with them?",
+    "reference": "Third-party services can charge customers through the carrier's billing system, and customers sometimes subscribe inadvertently via a web click-to-subscribe. Agents can view and cancel all active DCB subscriptions in the subscriber management system."
+  },
+  {
+    "id": "GEN-094",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-7",
+    "user_input": "How are mid-cycle plan upgrades and downgrades billed?",
+    "reference": "Mid-cycle upgrades are charged pro-rata from the change date, while downgrades take effect at the next cycle start."
+  },
+  {
+    "id": "GEN-095",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-7",
+    "user_input": "At what thresholds does the system send bill shock alerts?",
+    "reference": "Automated alerts are sent at 80% and 100% of plan allowances, and when roaming charges exceed $20, $50, and $100."
+  },
+  {
+    "id": "GEN-096",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-8",
+    "user_input": "What are the signs of International Revenue Share Fraud and can agents unbar flagged accounts?",
+    "reference": "Signs include sudden spikes in international call volume, calls to unusual destinations, and calls at atypical hours. Agents should not manually unbar flagged accounts without fraud team approval."
+  },
+  {
+    "id": "GEN-097",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-8",
+    "user_input": "What is a Wangiri scam and how can customers avoid it?",
+    "reference": "Fraudsters make calls that ring once and hang up, hoping the victim calls back and is connected to a premium-rate number. Educating customers not to call back unknown international numbers reduces exposure."
+  },
+  {
+    "id": "GEN-098",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-8",
+    "user_input": "How long should accounts with a recent SIM swap be flagged for fraud monitoring?",
+    "reference": "Accounts with recent SIM swaps should be flagged for elevated fraud monitoring for 30 days."
+  },
+  {
+    "id": "GEN-099",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-8",
+    "user_input": "What mitigations protect against account takeover on the MyTelecom app?",
+    "reference": "Mitigations include mandatory 2FA for account changes, anomaly detection for logins from new devices or geographies, and step-up authentication for high-risk actions."
+  },
+  {
+    "id": "GEN-100",
+    "gold_collection": "telecom_pdf",
+    "gold_doc_id": "pdf-page-8",
+    "user_input": "What is the minimum verification an agent must do before disclosing account information?",
+    "reference": "The agent must verify the account holder's full name, date of birth, and either the account password or the last four digits of the payment card on file."
+  }
+]

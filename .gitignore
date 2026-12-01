@@ -1,7 +1,16 @@
+# Secrets
 .env
+
+# Python / env
 .venv/
 __pycache__/
 *.pyc
+.dist/
+
+# Generated / local data
 chroma_store/
-.ipynb_checkpoints/
-*.ipynb
+evaluation/pipeline_cache.json
+
+# OS / editor
+.DS_Store
+.vscode/

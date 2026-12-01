@@ -1,48 +1,63 @@
 
 # Telecom RAG Assistant
 
-A Retrieval-Augmented Generation (RAG) assistant for telecom customer support, using FAQ data, support tickets, and a technical guide to provide relevant answers.
+<p align="center">
+  <strong>A Retrieval-Augmented Generation assistant for telecom customer support.</strong>
+</p>
 
-![Python](https://img.shields.io/badge/Python-3.12-blue)
-![Streamlit](https://img.shields.io/badge/Streamlit-App-red)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector%20Database-green)
-![uv](https://img.shields.io/badge/uv-Package%20Manager-purple)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-blue?style=flat-square" />
+  <img src="https://img.shields.io/badge/Streamlit-Application-red?style=flat-square" />
+  <img src="https://img.shields.io/badge/ChromaDB-Vector%20Database-green?style=flat-square" />
+  <img src="https://img.shields.io/badge/uv-Package%20Manager-purple?style=flat-square" />
+</p>
 
-## Overview
+---
 
-Telecom RAG Assistant is a domain-specific question-answering system that retrieves information from multiple telecom knowledge sources and generates context-grounded responses.
+## About
 
-The system routes user queries to the appropriate knowledge source, retrieves relevant information, and generates answers using a RAG pipeline.
+Telecom RAG Assistant is a domain-specific question-answering application designed for telecom customer support. It retrieves relevant information from FAQs, historical support tickets, and a technical PDF guide to generate context-grounded responses.
+
+The system uses query routing to select the appropriate knowledge source, retrieves relevant information from ChromaDB, and generates responses through a RAG pipeline. It also handles greetings and out-of-scope queries separately.
+
+## Contents
+
+- [Screenshots](#screenshots)
+- [Architecture](#architecture)
+- [Knowledge Sources](#knowledge-sources)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Pipeline Components](#pipeline-components)
+- [Installation](#installation)
+- [Evaluation](#evaluation)
+- [Example Queries](#example-queries)
+- [Future Improvements](#future-improvements)
+
+---
 
 ## Screenshots
 
-### Home Page
+### Application Interface
 
 The main chat interface for interacting with the telecom assistant.
 
 ![Home Page](screenshots/app-home.png)
 
----
-
-### Greetings
+### Greeting Handling
 
 Greeting queries are handled directly without searching the knowledge base.
 
 ![Greetings](screenshots/greetings.png)
 
----
+### Data and Roaming Queries
 
-### Data and Roaming
-
-Demonstrates responses to mobile-data troubleshooting and roaming-related queries.
+Responses to mobile-data and roaming-related queries using retrieved information.
 
 ![Data and Roaming](screenshots/data-and-roaming.png)
 
----
+### Out-of-Scope Handling
 
-### Out-of-Scope Queries
-
-Queries unrelated to telecom support are politely declined.
+Queries unrelated to telecom support are handled separately.
 
 ![Out of Scope](screenshots/out-of-scope.png)
 
@@ -50,63 +65,52 @@ Queries unrelated to telecom support are politely declined.
 
 ## Architecture
 
+The application follows a retrieval-based pipeline that routes queries, retrieves relevant information, and generates responses based on the selected knowledge source.
+
 ```mermaid
 flowchart TD
     A[User Query] --> B[Router]
-    B --> C{Query Type}
+
+    B --> C{Query Classification}
+
     C -->|FAQ| D[FAQ Collection]
     C -->|Tickets| E[Ticket Collection]
-    C -->|Technical Guide| F[PDF Collection]
+    C -->|Technical| F[PDF Collection]
     C -->|Greeting| G[Direct Response]
     C -->|Out of Scope| H[Guard Response]
+
     D --> I[Retriever]
     E --> I
     F --> I
+
     I --> J[RAG Pipeline]
     J --> K[Generated Answer]
 ```
 
+---
+
 ## Knowledge Sources
 
-<details>
-<summary><strong>FAQ Dataset</strong></summary>
+| Source | Description | Storage |
+|---|---|---|
+| FAQ | Common telecom questions and answers | CSV |
+| Support Tickets | Historical customer support cases | SQLite |
+| Technical Guide | Telecom technical documentation | PDF |
 
-Structured FAQ data covering common telecom customer queries.
+The knowledge sources are indexed into separate ChromaDB collections to support retrieval based on the routed query.
 
-- Data balance
-- Roaming
-- General telecom services
-
-</details>
-
-<details>
-<summary><strong>Support Tickets</strong></summary>
-
-Historical customer support tickets stored in a database to retrieve relevant troubleshooting cases.
-
-- Billing issues
-- Connectivity problems
-- Mobile network troubleshooting
-
-</details>
-
-<details>
-<summary><strong>Technical Guide</strong></summary>
-
-A telecom technical guide in PDF format used as a source for technical questions.
-
-- eSIM and iSIM
-- Network technologies
-- Technical information
-
-</details>
+---
 
 ## Tech Stack
 
-- Python
-- Streamlit
-- ChromaDB
-- uv
+| Technology | Purpose |
+|---|---|
+| Python | Core application and pipeline |
+| Streamlit | User interface |
+| ChromaDB | Vector storage and retrieval |
+| uv | Dependency and environment management |
+
+---
 
 ## Project Structure
 
@@ -147,161 +151,139 @@ Telecom-RAG-Assistant/
 └── uv.lock
 ```
 
+---
+
 ## Pipeline Components
 
-<details>
-<summary><strong>Query Router</strong></summary>
+### 1. Query Router
 
-Routes user queries to the appropriate knowledge source based on the query type.
+Classifies incoming queries and routes them to the relevant knowledge source.
 
-</details>
+### 2. Retriever
 
-<details>
-<summary><strong>Retriever</strong></summary>
+Retrieves relevant information from the selected ChromaDB collection.
 
-Retrieves relevant chunks from the selected ChromaDB collection.
-
-Collections:
+The collections include:
 
 - `faq`
 - `tickets`
 - `telecom_pdf`
 
-</details>
+### 3. RAG Pipeline
 
-<details>
-<summary><strong>RAG Pipeline</strong></summary>
+Combines the retrieved context with the user query to generate a context-grounded response.
 
-Combines retrieved context with the user query to generate a context-grounded response.
+### 4. Indexing Scripts
 
-</details>
+Each knowledge source has a separate indexing script:
 
-<details>
-<summary><strong>Indexing</strong></summary>
+| Script | Source |
+|---|---|
+| `indexing_faq.py` | FAQ dataset |
+| `indexing_tickets.py` | Support tickets |
+| `indexing_pdf.py` | Technical PDF |
 
-Separate indexing scripts process and store data from the FAQ dataset, support tickets, and technical PDF.
+### 5. Query Handling
 
-- `indexing_faq.py`
-- `indexing_tickets.py`
-- `indexing_pdf.py`
+The system handles different query types through separate paths:
 
-</details>
+- Knowledge-based queries use routing and retrieval.
+- Greetings are handled directly.
+- Out-of-scope queries are handled through a guard response.
 
-<details>
-<summary><strong>Evaluation</strong></summary>
+---
 
-The project includes scripts for benchmark generation and pipeline evaluation.
+## Installation
 
-- `build_benchmark.py`
-- `evaluate.py`
-
-</details>
-
-## Setup and Installation
-
-### 1. Clone the Repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/shruti18sk/Telecom-RAG-Assistant.git
+
 cd Telecom-RAG-Assistant
 ```
 
-### 2. Install Dependencies
+### Install Dependencies
 
 ```bash
 uv sync
 ```
 
-### 3. Configure Environment Variables
+### Configure Environment Variables
 
-Create a `.env` file using `.env.example` and add the required environment variables.
+Create a `.env` file using `.env.example` and configure the required environment variables.
 
-### 4. Build the Knowledge Base
-
-Run the indexing scripts:
+### Index the Knowledge Sources
 
 ```bash
 uv run python indexing_faq.py
+
 uv run python indexing_tickets.py
+
 uv run python indexing_pdf.py
 ```
 
-### 5. Run the Application
+### Run the Application
 
 ```bash
 uv run streamlit run app.py
 ```
 
+---
+
 ## Evaluation
 
-The project includes benchmark generation and evaluation scripts to assess different components of the RAG pipeline.
+The project includes benchmark generation and evaluation scripts for assessing the RAG pipeline.
 
-<details>
-<summary><strong>Evaluation Metrics</strong></summary>
+### Evaluation Metrics
 
-- **Router Accuracy:** Measures whether queries are routed to the correct knowledge source.
-- **Retrieval Hit@k:** Measures whether relevant information appears among the retrieved results.
-- **Answer Quality:** Evaluates the relevance and correctness of generated responses.
-- **Faithfulness:** Evaluates whether generated answers are grounded in the retrieved context.
+| Metric | Description |
+|---|---|
+| Router Accuracy | Measures correct query routing |
+| Retrieval Hit@k | Measures whether relevant information is retrieved within the top-k results |
+| Answer Quality | Evaluates the relevance and correctness of generated responses |
+| Faithfulness | Evaluates whether generated answers are grounded in retrieved context |
 
-</details>
-
-<details>
-<summary><strong>Run Evaluation</strong></summary>
-
-Generate the benchmark:
+### Generate Benchmark
 
 ```bash
 uv run python build_benchmark.py
 ```
 
-Run evaluation:
+### Run Evaluation
 
 ```bash
 uv run python evaluate.py
 ```
 
-</details>
+---
 
 ## Example Queries
 
-<details>
-<summary><strong>FAQ Queries</strong></summary>
+### FAQ
 
 - How can I check my data balance?
 - Does my plan include EU roaming?
 
-</details>
-
-<details>
-<summary><strong>Support Ticket Queries</strong></summary>
+### Support Tickets
 
 - I was charged twice for my monthly bill.
 - My internet stopped working after switching to 4G.
 
-</details>
-
-<details>
-<summary><strong>Technical Guide Queries</strong></summary>
+### Technical Guide
 
 - What is the difference between eSIM and iSIM?
 - What are the speed characteristics of 4G LTE?
 
-</details>
-
-<details>
-<summary><strong>Greeting</strong></summary>
+### Greeting
 
 - Hi
 
-</details>
-
-<details>
-<summary><strong>Out-of-Scope Query</strong></summary>
+### Out-of-Scope
 
 - What is the capital of France?
 
-</details>
+---
 
 ## Future Improvements
 
@@ -312,9 +294,12 @@ uv run python evaluate.py
 - Automated evaluation in CI
 - Deployment
 
+---
+
 ## Author
 
 **Shruti Singh Kushwah**
 
-[GitHub](https://github.com/shruti18sk)
+[GitHub Profile](https://github.com/shruti18sk)
+
 
